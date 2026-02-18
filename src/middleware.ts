@@ -29,9 +29,8 @@ export async function middleware(request: NextRequest) {
         }
     )
 
-    const {
-        data: { user },
-    } = await supabase.auth.getUser()
+    const { data: authData } = await supabase.auth.getUser()
+    const user = authData?.user
 
     // Protected routes: redirect to home if not logged in
     if (!user && request.nextUrl.pathname.startsWith('/dashboard')) {

@@ -1,36 +1,16 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
+import { signInWithGoogle } from './actions'
 
 export default async function LandingPage() {
   const supabase = await createClient()
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const { data: authData } = await supabase.auth.getUser()
+  const user = authData?.user
 
   if (user) {
     redirect('/dashboard')
-  }
-
-  const signInWithGoogle = async () => {
-    'use server'
-    const headerList = await headers()
-    const host = headerList.get('host')
-    const protocol = process.env.NODE_ENV === 'development' ? 'http' : 'https'
-    const origin = `${protocol}://${host}`
-
-    const supabase = await createClient()
-    const { data, error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: `${origin}/auth/callback`,
-      },
-    })
-
-    if (data.url) {
-      redirect(data.url)
-    }
   }
 
   return (

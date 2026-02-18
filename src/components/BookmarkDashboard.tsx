@@ -4,8 +4,6 @@ import { User } from '@supabase/supabase-js'
 import { Bookmark } from '@/lib/types'
 import BookmarkForm from './BookmarkForm'
 import BookmarkList from './BookmarkList'
-import { createClient } from '@/lib/supabase/server'
-import { redirect } from 'next/navigation'
 
 interface BookmarkDashboardProps {
     user: User
